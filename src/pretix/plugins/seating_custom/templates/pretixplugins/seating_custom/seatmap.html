@@ -1,0 +1,84 @@
+{% extends "pretixcontrol/event/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h1>Custom Seating Page</h1>
+
+<p><strong>Organizer:</strong> {{ request.event.organizer.slug }}</p>
+<p><strong>Event:</strong> {{ request.event.slug }}</p>
+
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+
+```
+<!-- Hidden field (selected seat GUIDs) -->
+<input type="hidden" name="seats" id="selected-seats">
+
+<!-- Seat grid -->
+<div class="seat-grid">
+    {% for seat in seats %}
+        <button type="button"
+                class="seat {% if not seat.available %}booked{% endif %}"
+                data-seat="{{ seat.guid }}"
+                {% if not seat.available %}disabled{% endif %}>
+            {{ seat.label }}
+        </button>
+    {% empty %}
+        <p>No seats available.</p>
+    {% endfor %}
+</div>
+
+<br>
+
+<!-- Debug output -->
+<p><strong>Selected:</strong> <span id="debug">NONE</span></p>
+
+<button type="submit" class="btn btn-primary">
+    Save Selection
+</button>
+```
+
+</form>
+
+<style>
+.seat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 600px;
+}
+
+.seat {
+    width: 55px;
+    height: 55px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seat:hover {
+    opacity: 0.85;
+}
+
+.seat.selected {
+    background-color: #e53935 !important;
+}
+
+.seat.booked {
+    background-color: #9e9e9e !important;
+    cursor: not-allowed;
+}
+</style>
+
+<script src="{% static 'seating_custom/app.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,1 @@
+default_app_config = 'pretix.plugins.seating_custom.apps.SeatingCustomConfig'

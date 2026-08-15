@@ -440,6 +440,7 @@ SESSION_COOKIE_HTTPONLY = True
 
 INSTALLED_APPS += [ # noqa
     'django_filters',
+    'pretix.plugins.seating_custom.apps.SeatingCustomConfig',
     'django_markup',
     'django_otp',
     'django_otp.plugins.otp_totp',
